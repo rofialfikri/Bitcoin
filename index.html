@@ -235,7 +235,7 @@
 
 const MAX_PACKAGE_PRICE = 1000000;
 const BASE_PRICE = 50000;
-const BASE_POINTS = 7000;
+const BASE_POINTS = 2800;
 const VIP_PRICE = 1000000;
 const CONTRACT_DAYS = 30;
 
@@ -379,12 +379,14 @@ function renderPackages(u){
   let level = 1;
   let price = BASE_PRICE;
   let points = BASE_POINTS;
+  
   const items = [];
   while(price <= MAX_PACKAGE_PRICE){
     items.push({level, price, points});
     level++;
     price += BASE_PRICE;
-    points *= 2;
+    points += 2800;
+    
   }
   items.forEach(item => {
     const owned = u.packages.find(p => p.level === item.level && !p.claimed);
